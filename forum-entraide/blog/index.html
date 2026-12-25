@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions avant les partiels - nova_dev_k7</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="nova_dev_k7, accueil">nova_dev_k7<span class="cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="../index.html">Forum</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main class="main">
+    <article>
+      <header class="post-head">
+        <h1>Révisions avant les partiels</h1>
+        <div class="meta">
+          <time datetime="2026-12-14">14 décembre 2026</time>
+          <span>5 min de lecture</span>
+          <a href="#">Bases de données</a>
+        </div>
+      </header>
+
+      <figure class="editor" aria-label="Exemple de requête SQL avec trois jointures">
+        <div class="editor-bar"><span class="tab">requete_partiels.sql</span></div>
+        <pre><code><span class="l"><span class="k">SELECT</span> e.nom, c.intitule, f.libelle, <span class="f">AVG</span>(n.note) <span class="k">AS</span> moyenne</span><span class="l"><span class="k">FROM</span> etudiants e</span><span class="l hl"><span class="k">JOIN</span> notes n    <span class="k">ON</span> n.etudiant_id = e.id</span><span class="l hl"><span class="k">JOIN</span> cours c    <span class="k">ON</span> c.id = n.cours_id</span><span class="l hl"><span class="k">JOIN</span> filieres f <span class="k">ON</span> f.id = e.filiere_id</span><span class="l"><span class="k">WHERE</span> c.semestre = <span class="n">5</span></span><span class="l"><span class="k">GROUP BY</span> e.nom, c.intitule, f.libelle</span><span class="l"><span class="k">ORDER BY</span> moyenne <span class="k">DESC</span>;</span></code></pre>
+      </figure>
+
+      <div class="post-body">
+        <p>Ce matin, j'ai pris le tramway de 7 h 30 pour arriver tôt à la fac et
+        réviser mes cours de bases de données. Il y avait déjà du monde à la station
+        près d'Agdal, comme tous les lundis.</p>
+
+        <p>Le plus dur reste <mark>l'optimisation des requêtes</mark>. J'ai rédigé quelques
+        fiches, je les publierai ici bientôt. En attendant, voici la requête
+        ci-dessus, celle qui m'a donné le plus de fil à retordre cette semaine :
+        quatre tables, trois jointures, et un temps d'exécution qui n'arrêtait pas de grimper.</p>
+
+        <h2>Trois réflexes qui m'ont sauvé</h2>
+        <ol>
+          <li><b>Filtrer avant de joindre.</b> Réduire le nombre de lignes le plus tôt possible change tout sur les grosses tables.</li>
+          <li><b>Indexer les clés étrangères.</b> Sans index sur <code>etudiant_id</code> ou <code>cours_id</code>, chaque jointure relit la table entière.</li>
+          <li><b>Lire le plan d'exécution.</b> Un simple <code>EXPLAIN</code> devant la requête montre où le moteur perd son temps.</li>
+        </ol>
+
+        <div class="note"><b>À retenir.</b> Une requête lente n'est pas toujours une requête mal écrite : c'est souvent une requête à laquelle il manque un index.</div>
+
+        <p>La semaine prochaine, je reprends la normalisation (1FN, 2FN, 3FN)
+        avec des exemples tirés de mes TP. Si vous avez des questions, le plus simple
+        est de me retrouver sur le forum.</p>
+      </div>
+
+      <div class="tags" aria-label="Mots-clés">
+        <a href="#">sql</a><a href="#">jointures</a><a href="#">index</a><a href="#">révisions</a>
+      </div>
+
+      <a class="prev" href="#">
+        <small>Article précédent</small>
+        <strong>Les index B-tree expliqués simplement</strong>
+      </a>
+    </article>
+  </main>
+
+  <aside class="side" aria-label="Barre latérale">
+    <section>
+      <h2>L'auteur</h2>
+      <div class="author">
+        <div class="avatar" aria-hidden="true">N</div>
+        <div>
+          <p>Étudiant en informatique. Je publie mes fiches de cours et ce que j'apprends en TP.</p>
+          <a href="a-propos.html">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Derniers articles</h2>
+      <ul class="list">
+        <li><a href="index.html">Révisions avant les partiels</a><small>14 décembre 2026</small></li>
+        <li><a href="#">Les index B-tree expliqués simplement</a><small>2 décembre 2026</small></li>
+        <li><a href="#">Normalisation : de la 1FN à la 3FN</a><small>20 novembre 2026</small></li>
+        <li><a href="#">Mon installation de PostgreSQL sous Linux</a><small>6 novembre 2026</small></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Catégories</h2>
+      <ul class="list cats">
+        <li><a href="#">Bases de données</a><span>12</span></li>
+        <li><a href="#">Notes de cours</a><span>9</span></li>
+        <li><a href="#">Réseaux</a><span>5</span></li>
+        <li><a href="#">Outils</a><span>4</span></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 nova_dev_k7</span>
+    <span><a href="index.html">Articles</a><a href="a-propos.html">À propos</a><a href="../index.html">Forum</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
